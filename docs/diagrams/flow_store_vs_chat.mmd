@@ -13,7 +13,7 @@ flowchart LR
     end
 
     subgraph ChatUI["Right Panel: On-Demand AI Specialist"]
-        Ask[Ask Question or Request Action] --> Stream[/POST /api/chat/stream/]
+        Ask[Ask Question or Request Action] --> Stream["POST /api/chat/stream"]
         Stream --> Think[Stream Live Thinking & MCP Steps]
         Think --> Confirm{High-Impact Action?\ncreate_order / cancel_order}
         Confirm -- "confirm=false" --> AskUser[Ask User to Confirm]

@@ -64,7 +64,7 @@ flowchart LR
     end
 
     subgraph ChatUI["Right Panel: On-Demand AI Specialist"]
-        Ask[Ask Question or Request Action] --> Stream[/POST /api/chat/stream/]
+        Ask[Ask Question or Request Action] --> Stream["POST /api/chat/stream"]
         Stream --> Think[Stream Live Thinking & MCP Steps]
         Think --> Confirm{High-Impact Action?\ncreate_order / cancel_order}
         Confirm -- "confirm=false" --> AskUser[Ask User to Confirm]
@@ -92,11 +92,11 @@ classDiagram
     }
 
     class UsersRouter {
-        +GET /api/users/{id}/cart
-        +POST /api/users/{id}/cart/items
-        +PATCH /api/users/{id}/cart/items/{pid}
-        +GET /api/users/{id}/orders
-        +POST /api/users/{id}/orders
+        +GET /api/users/:id/cart
+        +POST /api/users/:id/cart/items
+        +PATCH /api/users/:id/cart/items/:pid
+        +GET /api/users/:id/orders
+        +POST /api/users/:id/orders
     }
 
     class ChatRouter {
@@ -104,7 +104,7 @@ classDiagram
         +POST /api/chat/stream
         +GET /api/chat/sessions
         +POST /api/chat/sessions
-        +GET /api/chat/sessions/{id}/messages
+        +GET /api/chat/sessions/:id/messages
     }
 
     class Guardrails {
