@@ -6,6 +6,7 @@ import {
   Brain,
   ChevronDown,
   ChevronRight,
+  Clock,
   LogOut,
   MessageSquarePlus,
   Minus,
@@ -618,10 +619,12 @@ export default function App() {
                 value={activeSessionId || ''}
                 onChange={(val) => setActiveSessionId(val || null)}
                 placeholder="New Session"
-                searchPlaceholder="Search sessions..."
+                searchPlaceholder="Search chat history..."
                 emptyText="No matching sessions"
-                triggerClassName="w-44 rounded-lg py-1.5 px-2.5"
-                menuWidthClass="w-64"
+                icon={Clock}
+                iconOnly
+                title="Chat History"
+                menuWidthClass="w-72"
               />
 
               <button

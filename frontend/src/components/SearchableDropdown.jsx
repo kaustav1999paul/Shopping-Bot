@@ -11,6 +11,8 @@ export default function SearchableDropdown({
   triggerClassName = '',
   menuWidthClass = 'w-64',
   icon: Icon = null,
+  iconOnly = false,
+  title = '',
   label = null,
 }) {
   const [open, setOpen] = useState(false);
@@ -42,26 +44,37 @@ export default function SearchableDropdown({
     <div className="relative" ref={containerRef}>
       <button
         type="button"
+        title={title || (selected ? selected.label : placeholder)}
         onClick={() => {
           setOpen((prev) => !prev);
           setQuery('');
         }}
-        className={`flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-left transition hover:bg-slate-100 ${triggerClassName}`}
+        className={
+          iconOnly
+            ? `flex items-center justify-center rounded-lg bg-slate-100 p-1.5 text-slate-600 transition hover:bg-slate-200 hover:text-slate-900 ${triggerClassName}`
+            : `flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-left transition hover:bg-slate-100 ${triggerClassName}`
+        }
       >
-        <div className="flex min-w-0 items-center gap-2">
-          {Icon && <Icon className="h-4 w-4 shrink-0 text-blue-600" />}
-          <div className="min-w-0 flex flex-col">
-            {label && (
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 leading-none">
-                {label}
-              </span>
-            )}
-            <span className="truncate text-xs font-semibold text-slate-800">
-              {selected ? selected.label : placeholder}
-            </span>
-          </div>
-        </div>
-        <ChevronDown className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+        {iconOnly ? (
+          Icon && <Icon className="h-4 w-4" />
+        ) : (
+          <>
+            <div className="flex min-w-0 items-center gap-2">
+              {Icon && <Icon className="h-4 w-4 shrink-0 text-blue-600" />}
+              <div className="min-w-0 flex flex-col">
+                {label && (
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 leading-none">
+                    {label}
+                  </span>
+                )}
+                <span className="truncate text-xs font-semibold text-slate-800">
+                  {selected ? selected.label : placeholder}
+                </span>
+              </div>
+            </div>
+            <ChevronDown className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+          </>
+        )}
       </button>
 
       {open && (
